@@ -1,0 +1,29 @@
+RUNBOOK: Data Quality Failure
+
+Problem:
+A pipeline fails because the processed data does not
+satisfy expected quality rules.
+
+Common symptoms:
+- Null values in mandatory columns.
+- Duplicate records.
+- Invalid data formats.
+- Unexpected record counts.
+
+Investigation:
+1. Identify the failed data quality rule.
+2. Inspect the relevant execution logs.
+3. Identify the affected table and column.
+4. Check whether upstream data contains invalid records.
+
+Possible causes:
+- Invalid source records.
+- Unexpected null values.
+- Duplicate records.
+- Incorrect transformation logic.
+
+Recommended actions:
+- Identify the records violating the quality rule.
+- Determine whether the issue originated upstream.
+- Correct the underlying data or transformation.
+- Revalidate the data before rerunning.

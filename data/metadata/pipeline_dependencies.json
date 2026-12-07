@@ -1,0 +1,15 @@
+
+{
+  "customer_master": [],
+  "transaction_source": [],
+  "customer_transactions": [
+    "customer_master",
+    "transaction_source"
+  ],
+  "daily_revenue": [
+    "customer_transactions"
+  ],
+  "customer_analytics": [
+    "customer_transactions"
+  ]
+}

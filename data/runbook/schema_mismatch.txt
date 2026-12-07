@@ -1,0 +1,27 @@
+RUNBOOK: Schema Mismatch
+
+Problem:
+A pipeline fails because the incoming data schema does not
+match the expected target schema.
+
+Common symptoms:
+- Data type mismatch.
+- Unexpected or missing columns.
+- Schema validation failure.
+
+Investigation:
+1. Inspect the current source schema.
+2. Inspect the target table schema.
+3. Compare column names and data types.
+4. Check schema change history.
+
+Possible causes:
+- Source schema changed.
+- Target schema was not updated.
+- Incompatible data types.
+
+Recommended actions:
+- Identify the mismatched columns.
+- Verify whether the schema change was expected.
+- Update the mapping or schema where appropriate.
+- Validate before rerunning the pipeline.

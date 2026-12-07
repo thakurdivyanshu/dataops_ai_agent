@@ -1,0 +1,28 @@
+RUNBOOK: Database Connection Timeout
+
+Problem:
+A pipeline cannot establish a database connection
+within the configured timeout period.
+
+Common symptoms:
+- Connection timeout.
+- Database unavailable.
+- Connection attempt failed.
+
+Investigation:
+1. Inspect execution logs for connection errors.
+2. Identify the database involved.
+3. Check whether other pipeline executions show similar errors.
+4. Check database availability and connectivity.
+
+Possible causes:
+- Database temporarily unavailable.
+- Network connectivity problems.
+- Database resource exhaustion.
+- Connection pool limits reached.
+
+Recommended actions:
+- Verify database availability.
+- Check network connectivity.
+- Inspect database resource usage.
+- Retry only after confirming the underlying issue is resolved.

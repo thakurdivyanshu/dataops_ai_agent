@@ -1,0 +1,7 @@
+.env
+*.faiss
+*.pkl
+/faiss_index
+/.venv
+faiss_index*
+__pycache__

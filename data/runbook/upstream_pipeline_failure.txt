@@ -1,0 +1,27 @@
+RUNBOOK: Upstream Pipeline Failure
+
+Problem:
+A pipeline cannot execute successfully because one
+or more upstream dependencies have failed.
+
+Common symptoms:
+- Upstream dependency failed.
+- Required input data unavailable.
+- Pipeline execution blocked.
+
+Investigation:
+1. Identify the failed pipeline.
+2. Inspect its upstream dependencies.
+3. Check the execution status of each dependency.
+4. Inspect logs of failed upstream pipelines.
+
+Possible causes:
+- Upstream pipeline execution failed.
+- Required source data was unavailable.
+- An upstream dependency was delayed.
+
+Recommended actions:
+- Identify the original failing dependency.
+- Investigate the upstream failure first.
+- Resolve the upstream issue.
+- Rerun dependent pipelines when their inputs are ready.

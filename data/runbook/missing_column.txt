@@ -1,0 +1,26 @@
+RUNBOOK: Missing Column
+
+Problem:
+A pipeline fails because a required column cannot be found.
+
+Example:
+ERROR: Column customer_id not found.
+
+Investigation:
+1. Inspect the pipeline execution logs.
+2. Check whether the column exists in the source table.
+3. Check whether the column exists in the target table.
+4. Inspect schema change history.
+5. Check upstream pipeline status.
+
+Possible causes:
+- Column was removed or renamed.
+- Source schema changed.
+- Column is unavailable in upstream data.
+- Expected metadata is outdated.
+
+Recommended actions:
+- Identify where the column is missing.
+- Verify recent schema changes.
+- Confirm the expected column mapping.
+- Correct the underlying issue before rerunning.

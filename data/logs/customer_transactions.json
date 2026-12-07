@@ -1,0 +1,146 @@
+
+[
+  {
+    "pipeline_name": "customer_transactions",
+    "execution_id": "RUN_1001",
+    "execution_date": "2026-12-06",
+    "start_time": "01:00:00",
+    "end_time": "01:04:30",
+    "status": "SUCCESS",
+    "source_objects": [
+      {
+        "name": "raw_customer_transactions",
+        "type": "TABLE",
+        "database": "dataops_db",
+        "schema": "public"
+      }
+    ],
+    "target_objects": [
+      {
+        "name": "customer_transactions",
+        "type": "TABLE",
+        "database": "dataops_db",
+        "schema": "analytics"
+      }
+    ],
+    "logs": [
+      {
+        "timestamp": "01:00:00",
+        "level": "INFO",
+        "message": "Pipeline started"
+      },
+      {
+        "timestamp": "01:01:00",
+        "level": "INFO",
+        "message": "Source data extraction completed"
+      },
+      {
+        "timestamp": "01:03:00",
+        "level": "INFO",
+        "message": "Transformation completed"
+      },
+      {
+        "timestamp": "01:04:30",
+        "level": "INFO",
+        "message": "Pipeline completed successfully"
+      }
+    ]
+  },
+  {
+    "pipeline_name": "customer_transactions",
+    "execution_id": "RUN_1002",
+    "execution_date": "2026-12-06",
+    "start_time": "02:00:00",
+    "end_time": "02:03:21",
+    "status": "FAILED",
+    "source_objects": [
+      {
+        "name": "raw_customer_transactions",
+        "type": "TABLE",
+        "database": "dataops_db",
+        "schema": "public"
+      }
+    ],
+    "target_objects": [
+      {
+        "name": "customer_transactions",
+        "type": "TABLE",
+        "database": "dataops_db",
+        "schema": "analytics"
+      }
+    ],
+    "logs": [
+      {
+        "timestamp": "02:00:00",
+        "level": "INFO",
+        "message": "Pipeline started"
+      },
+      {
+        "timestamp": "02:01:10",
+        "level": "INFO",
+        "message": "Source data extraction completed"
+      },
+      {
+        "timestamp": "02:02:00",
+        "level": "INFO",
+        "message": "Transformation started"
+      },
+      {
+        "timestamp": "02:03:20",
+        "level": "ERROR",
+        "message": "Column customer_id not found"
+      },
+      {
+        "timestamp": "02:03:21",
+        "level": "ERROR",
+        "message": "Pipeline execution failed"
+      }
+    ]
+  },
+  {
+    "pipeline_name": "customer_transactions",
+    "execution_id": "RUN_1003",
+    "execution_date": "2026-12-06",
+    "start_time": "03:00:00",
+    "end_time": "03:00:45",
+    "status": "FAILED",
+    "source_objects": [
+      {
+        "name": "raw_customer_transactions",
+        "type": "TABLE",
+        "database": "dataops_db",
+        "schema": "public"
+      }
+    ],
+    "target_objects": [
+      {
+        "name": "customer_transactions",
+        "type": "TABLE",
+        "database": "dataops_db",
+        "schema": "analytics"
+      }
+    ],
+    "logs": [
+      {
+        "timestamp": "03:00:00",
+        "level": "INFO",
+        "message": "Pipeline started"
+      },
+      {
+        "timestamp": "03:00:15",
+        "level": "INFO",
+        "message": "Connecting to database"
+      },
+      {
+        "timestamp": "03:00:40",
+        "level": "ERROR",
+        "message": "Database connection timeout"
+      },
+      {
+        "timestamp": "03:00:45",
+        "level": "ERROR",
+        "message": "Pipeline execution failed"
+      }
+    ]
+  }
+]

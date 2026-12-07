@@ -1,0 +1,75 @@
+
+{
+  "database": "dataops_db",
+  "tables": {
+    "customer_master": {
+      "schema": "public",
+      "version": 1,
+      "columns": {
+        "customer_id": "INTEGER",
+        "customer_name": "VARCHAR",
+        "email": "VARCHAR"
+      },
+      "history": []
+    },
+    "transaction_source": {
+      "schema": "public",
+      "version": 1,
+      "columns": {
+        "transaction_id": "INTEGER",
+        "customer_id": "INTEGER",
+        "amount": "DECIMAL",
+        "transaction_date": "DATE"
+      },
+      "history": []
+    },
+    "customer_transactions": {
+      "schema": "analytics",
+      "version": 2,
+      "columns": {
+        "transaction_id": "INTEGER",
+        "amount": "DECIMAL",
+        "transaction_date": "DATE",
+        "customer_name": "VARCHAR"
+      },
+      "history": [
+        {
+          "version": 1,
+          "columns": {
+            "transaction_id": "INTEGER",
+            "customer_id": "INTEGER",
+            "amount": "DECIMAL",
+            "transaction_date": "DATE",
+            "customer_name": "VARCHAR"
+          },
+          "change": "Initial schema created"
+        },
+        {
+          "version": 2,
+          "columns_removed": ["customer_id"],
+          "change": "customer_id column removed from customer_transactions"
+        }
+      ]
+    },
+    "daily_revenue": {
+      "schema": "analytics",
+      "version": 1,
+      "columns": {
+        "revenue_date": "DATE",
+        "total_revenue": "DECIMAL",
+        "transaction_count": "INTEGER"
+      },
+      "history": []
+    },
+    "customer_analytics": {
+      "schema": "analytics",
+      "version": 1,
+      "columns": {
+        "customer_id": "INTEGER",
+        "customer_name": "VARCHAR",
+        "total_spend": "DECIMAL"
+      },
+      "history": []
+    }
+  }
+}
