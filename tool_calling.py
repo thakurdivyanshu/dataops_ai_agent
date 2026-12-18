@@ -1,6 +1,8 @@
+from email import message
+
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
-from langchain_core.messages import HumanMessage, ToolMessage
+from langchain_core.messages import BaseMessage, HumanMessage, ToolMessage
 
 from utils.agent_tools import (
     inspect_downstream_dependencies,
@@ -27,58 +29,50 @@ llm_with_tools = llm.bind_tools([
 ])
 
 question = """
-Investigate the customer_transactions pipeline failure.
-
-You must complete both of the following tasks:
-
-1. Inspect its execution logs using inspect_pipeline_logs.
-   Identify failed executions and their error messages.
-
-2. Identify its downstream dependencies using
-   inspect_downstream_dependencies.
-
-After retrieving the information from both tools:
-
-- Summarize the pipeline failures.
-- List the downstream pipelines.
-- Clearly distinguish verified facts from possible causes.
-- Do not assume information that is not present in the tool results.
-
-Provide a consolidated investigation report.
+Investigate why the customer_transactions pipeline failed.
+Identify the likely root cause using available evidence
+and identify its downstream dependencies.
 """
 
-response = llm_with_tools.invoke(question)
-print(response.tool_calls,"\n") 
-tool_messages=[]
-for tool_call in response.tool_calls:
-    selected_tool = tool_registry[tool_call["name"]]
-    tool_result = selected_tool.invoke(tool_call["args"])
-    tool_messages.append(
-        ToolMessage(
+ 
+messages: list[BaseMessage] = [HumanMessage(content=question)]
+
+#add the execution loop
+max_iterations = 5
+for iteration in range(max_iterations):
+
+    print(f"\nIteration: {iteration + 1}", flush=True)
+
+    response = llm_with_tools.invoke(messages)
+
+    print("LLM content:", repr(response.content))
+    print("Tool calls:", response.tool_calls)
+
+    messages.append(response)
+
+    if not response.tool_calls:
+        print("Final ans:")
+        print(response.content)
+        break
+
+    for tool_call in response.tool_calls:
+
+        print("Executing tool:", tool_call["name"])
+        print("Arguments:", tool_call["args"])
+
+        selected_tool = tool_registry[tool_call["name"]]
+
+        try:
+            tool_result = selected_tool.invoke(tool_call["args"])
+
+        except (ValueError, FileNotFoundError) as e:
+            tool_result = f"Tool execution failed: {str(e)}"
+
+        print("Tool result:", tool_result)
+
+        tool_message = ToolMessage(
             content=str(tool_result),
-            tool_call_id = tool_call["id"])
-    )
-# for message in tool_messages:
-#     print(message.content)
+            tool_call_id=tool_call["id"]
+        )
 
-#return to llm the tool result 
-# final_response = llm_with_tools.invoke([
-#     HumanMessage(content=question),
-#     response,
-#     *tool_messages
-# ])
-
-# final_response = llm_with_tools.invoke([
-#     HumanMessage(content=question),
-#     response,
-#     *tool_messages,
-#     HumanMessage(
-#         content="You have received the requested tool results. "
-#                 "Now analyse these results and provide your final answer. "
-#                 "Do not call any more tools."
-#     )
-# ])
-
-
-
-# print(final_response.content)
+        messages.append(tool_message)
