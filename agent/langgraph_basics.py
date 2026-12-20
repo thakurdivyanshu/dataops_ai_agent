@@ -19,11 +19,11 @@ graph.add_node("multiply_wala_node",multiply)
 graph.add_node("add_wala_node",add)
 
 
-graph.add_edge(START,"multiply_wala_node")
+graph.add_edge(START,"add_wala_node")
 
-graph.add_conditional_edges("multiply_wala_node",lambda state:"add_wala_node" if state["number"]>20 else END)
+graph.add_conditional_edges("add_wala_node",lambda state:"add_wala_node" if state["number"]<=5 else END)
 
-graph.add_edge("add_wala_node",END)
+# graph.add_edge("add_wala_node",END)
 
 app=graph.compile()
 inp = int(input("enter a number "))
@@ -31,6 +31,7 @@ inp = int(input("enter a number "))
 
 for event in app.stream(
     {"number": inp, "name": "ayush"},
-    stream_mode="updates"
+    stream_mode="updates",
+    config={"recursion_limit":10}
 ):
     print(event)
