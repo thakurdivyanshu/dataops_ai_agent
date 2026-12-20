@@ -1,48 +1,52 @@
-from langchain_core.tools import tool
-from langchain_core.messages import AIMessage
-from langgraph.prebuilt import ToolNode
+from langgraph.graph import MessagesState
 
-@tool
-def fetch_logs(pipeline_name: str) -> str:
-    """Fetch execution logs for a given ETL pipeline."""
-    return f"{pipeline_name} pipeline failed due to upstream dependency failure."
+from utils.agent_tools import tool_registry
+from langgraph.prebuilt import ToolNode, tools_condition
 
-@tool
-def check_dependencies(pipeline_name: str) -> str:
-    """Check upstream dependencies of an ETL pipeline."""
-    return "Customer extraction job failed."
+tools = list(tool_registry.values())
 
-tools = [fetch_logs,check_dependencies]
-tool_node = ToolNode(tools)
-ai_message = AIMessage(
-    content="",
-    tool_calls=[
-        {
-            "name":"fetch_logs",
-            "args":{"pipeline_name":"LARS"},
-            "id":"call_1"
-        }
-    ]
+tool_node = ToolNode(
+    tools,
+    handle_tool_errors=(ValueError, FileNotFoundError)
 )
 
-from langgraph.graph import StateGraph, MessagesState, START, END
+from dotenv import load_dotenv
+from langchain_groq import ChatGroq
 
-# Create graph
-graph = StateGraph(MessagesState)
+load_dotenv()
 
-# Register ToolNode
-graph.add_node("tools", tool_node)
+llm = ChatGroq(
+    model="openai/gpt-oss-20b",
+    temperature=0
+)
 
-# Define execution flow
-graph.add_edge(START, "tools")
-graph.add_edge("tools", END)
+llm_with_tools = llm.bind_tools(tools)
 
-# Compile graph
-app = graph.compile()
+def llm_node(state: MessagesState):
+    response = llm_with_tools.invoke(state["messages"])
+    return {"messages":[response]}
 
-# Invoke graph
+from langgraph.graph import StateGraph, START,END
+
+graph=StateGraph(MessagesState)
+graph.add_node("llm",llm_node)
+graph.add_node("tools",tool_node)
+
+graph.add_edge(START,"llm")
+graph.add_conditional_edges("llm",tools_condition)
+graph.add_edge("tools","llm")
+
+app=graph.compile()
+
+from langchain_core.messages import HumanMessage
+
+question = """
+Investigate why the customer_transactions pipeline failed.
+"""
+
 result = app.invoke({
-    "messages": [ai_message]
+    "messages":[HumanMessage(content=question)]
 })
 
-print(result)
+for msg in result["messages"]:
+    msg.pretty_print()

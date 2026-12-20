@@ -18,10 +18,13 @@ def get_table_metadata(table_name: str) -> dict:
     with metadata_file.open("r", encoding="utf-8") as file:
         metadata = json.load(file)
 
-    if table_name not in metadata:
-        raise ValueError(f"Table '{table_name}' does not exist")
+    if table_name not in metadata["tables"]:
+        raise ValueError(
+    f"Metadata unavailable for table '{table_name}'. "
+    "The existence of the actual table is unverified."
+)
 
-    return metadata[table_name]
+    return metadata["tables"][table_name]
 
 def get_schema_history(table_name: str) -> list:
     """Return schema change history for the requested table."""
